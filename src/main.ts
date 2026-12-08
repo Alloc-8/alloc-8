@@ -173,9 +173,13 @@ if (form && sent && statusBox) {
 }
 
 /* Returning from the no-JavaScript form post. */
-if (form && sent && new URLSearchParams(location.search).get('sent') === '1') {
+const returned = new URLSearchParams(location.search).get('sent');
+if (form && sent && returned === '1') {
   form.hidden = true;
   sent.hidden = false;
+} else if (returned === '0') {
+  const status = document.getElementById('demo-status');
+  if (status) status.hidden = false;
 }
 
 export {};

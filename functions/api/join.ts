@@ -46,7 +46,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const finish = (ok: boolean, status: number, error?: string) => {
     if (isJson) return json(ok ? { ok } : { ok, error }, status);
-    const back = new URL(ok ? "/?sent=1#contact" : "/?sent=0#contact", request.url);
+    const back = new URL(ok ? "/?sent=1#demo-sent" : "/?sent=0#demo-status", request.url);
     return Response.redirect(back.toString(), 303);
   };
 
@@ -73,6 +73,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return finish(false, 400, "Enter a valid email address.");
+  }
+  if (!name || !organisation) {
+    return finish(false, 400, "Enter your name and your university or organisation.");
   }
 
   if (!env.RESEND_API_KEY) {

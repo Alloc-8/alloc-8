@@ -102,8 +102,10 @@
   --gutter: clamp(1.25rem, 4.6vw, 4.75rem);
   /* Where .wrap's content edge sits, for blocks that bleed off one side. */
   --edge: max(var(--gutter), calc((100vw - 105rem) / 2 + var(--gutter)));
-  --section: clamp(5rem, 11vw, 11rem);
+  --section: clamp(4.5rem, 9vw, 9.5rem);
   --header-h: 4.5rem;
+  /* The tallest a picture stage may be and still sit whole under the header. */
+  --fit: max(22rem, calc(100vh - var(--header-h) - 2rem));
 
   --r-window: 0.875rem;
   --r-stage: clamp(1.25rem, 2.2vw, 2rem);
@@ -542,6 +544,14 @@ select {
   border-radius: var(--r-stage) 0 0 var(--r-stage);
   overflow: hidden;
   perspective: 120rem;
+  /* The whole slab fits on screen at once; the window runs off its bottom. */
+  max-height: var(--fit);
+}
+
+@supports (height: 100svh) {
+  :root {
+    --fit: max(22rem, calc(100svh - var(--header-h) - 2rem));
+  }
 }
 
 .hero-window {
@@ -677,8 +687,14 @@ select {
   padding-bottom: var(--section);
 }
 
-.tour {
-  margin-top: clamp(2.5rem, 6vw, 5rem);
+.tour-head {
+  padding-inline: var(--edge);
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.tour-head .lead {
+  margin-top: 1.25rem;
+  max-width: 32rem;
 }
 
 .step {
@@ -771,7 +787,7 @@ select {
   .js .tour {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: repeat(var(--steps, 6), auto);
+    grid-template-rows: auto repeat(var(--steps, 6), auto);
   }
 
   .js .step {
@@ -783,12 +799,34 @@ select {
     padding-right: clamp(2rem, 5vw, 6rem);
   }
 
-  .js .step:nth-of-type(1) { grid-row: 1; }
-  .js .step:nth-of-type(2) { grid-row: 2; }
-  .js .step:nth-of-type(3) { grid-row: 3; }
-  .js .step:nth-of-type(4) { grid-row: 4; }
-  .js .step:nth-of-type(5) { grid-row: 5; }
-  .js .step:nth-of-type(6) { grid-row: 6; }
+  /* The heading shares the left column, level with the top of the stage. */
+  .js .tour-head {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+    padding-top: clamp(1.5rem, 3.5vw, 3.5rem);
+    padding-right: 1.5rem;
+  }
+
+  /* Sized to the narrower column so the heading sits on two lines. */
+  .js .tour-head .h2 {
+    font-size: clamp(2rem, 0.9rem + 3vw, 4.25rem);
+  }
+
+  .js .step:nth-of-type(1) { grid-row: 2; }
+  .js .step:nth-of-type(2) { grid-row: 3; }
+  .js .step:nth-of-type(3) { grid-row: 4; }
+  .js .step:nth-of-type(4) { grid-row: 5; }
+  .js .step:nth-of-type(5) { grid-row: 6; }
+  .js .step:nth-of-type(6) { grid-row: 7; }
+
+  /* The first step follows the heading directly instead of waiting mid-screen. */
+  .js .step:nth-of-type(1) {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-top: clamp(2.5rem, 6vh, 4.5rem);
+    padding-bottom: 26vh;
+  }
 
   .js .step.is-active .step-n {
     background: var(--ink);
@@ -866,10 +904,17 @@ select {
     left: -2.5rem;
     bottom: 7%;
     width: min(62%, 34rem);
-    background: var(--white);
-    border-radius: var(--r-window);
-    box-shadow: var(--shadow-window);
-    overflow: hidden;
+    /* A frosted rim and a deep shadow lift the card off the screenshot behind. */
+    padding: 0.5rem;
+    background: rgb(31 38 35 / 0.16);
+    -webkit-backdrop-filter: blur(1.125rem) saturate(1.5);
+    backdrop-filter: blur(1.125rem) saturate(1.5);
+    border-radius: calc(var(--r-window) + 0.5rem);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.4),
+      0 0 0 1px rgb(31 38 35 / 0.1),
+      0 1.25rem 2rem -0.75rem rgb(31 38 35 / 0.38),
+      0 3.5rem 6rem -1.5rem rgb(31 38 35 / 0.6);
     transform: translate3d(0, 6rem, 0);
     transition: transform 800ms var(--ease-out) 60ms;
   }
@@ -892,18 +937,33 @@ select {
     width: min(40%, 22rem);
   }
 
+  .js .shot-detail img {
+    border-radius: var(--r-window);
+    background: var(--white);
+    box-shadow: 0 0 0 1px rgb(31 38 35 / 0.12);
+  }
+
   .js .shot-detail.is-phone {
-    width: min(27%, 15rem);
-    border-radius: 1.75rem;
-    border: 0.375rem solid var(--ink);
+    width: min(30%, 16.5rem);
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-radius: 0;
+    box-shadow: none;
+    container-type: inline-size;
+  }
+
+  .js .shot-detail.is-phone img {
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 
 /* ---------- People: three ways in ---------- */
 
 .people {
-  padding-block: var(--section);
-  border-top: 1px solid var(--line);
+  padding-bottom: var(--section);
 }
 
 .people-stage {
@@ -913,6 +973,7 @@ select {
   padding: clamp(1.25rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem) 0 0;
   background: var(--sage);
   border-radius: 0 var(--r-stage) var(--r-stage) 0;
+  max-height: var(--fit);
   overflow: hidden;
 }
 
@@ -929,21 +990,144 @@ select {
   width: 100%;
 }
 
+/* The phone stands in front of the portal and runs off the bottom of the stage.
+   Its width is capped by the stage height so its top is always in view. */
 .phone {
   position: absolute;
   right: clamp(1.25rem, 7vw, 8rem);
-  bottom: -1px;
-  width: clamp(9rem, 21vw, 19rem);
-  border: clamp(0.3rem, 0.6vw, 0.5rem) solid var(--ink);
-  border-bottom: 0;
-  border-radius: clamp(1.25rem, 2.6vw, 2.5rem) clamp(1.25rem, 2.6vw, 2.5rem) 0 0;
+  bottom: 0;
+  width: min(clamp(9rem, 22vw, 20rem), calc(var(--fit) * 0.46));
+  container-type: inline-size;
+  transform: translateY(12%);
+}
+
+/* ---------- Phone frame ----------
+   An iPhone-shaped frame drawn in CSS. Every measurement is a share of the
+   holder's width (cqw), taken from the real proportions: a 393 x 852 screen,
+   a thin black bezel inside a metal edge, and the camera cut-out in the status
+   bar. The status bar is the same white as the top of the app, so the screen
+   reads as one picture running behind the cut-out. Around it sits the same
+   frosted rim the detail cards use. */
+
+.device-bar,
+.device-home {
+  display: none;
+}
+
+.device-screen {
+  border: 0.3rem solid #060707;
+  border-radius: 1.6rem;
   background: var(--white);
-  box-shadow: 0 2rem 4rem -1.5rem rgb(31 38 35 / 0.5);
   overflow: hidden;
 }
 
-.phone img {
+.device img {
   width: 100%;
+}
+
+@supports (width: 1cqw) {
+  .device {
+    padding: 2.6cqw;
+    background: rgb(31 38 35 / 0.16);
+    -webkit-backdrop-filter: blur(1.125rem) saturate(1.5);
+    backdrop-filter: blur(1.125rem) saturate(1.5);
+    border-radius: 18cqw;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.4),
+      0 0 0 1px rgb(31 38 35 / 0.1),
+      0 1.25rem 2rem -0.75rem rgb(31 38 35 / 0.38),
+      0 3.5rem 6rem -1.5rem rgb(31 38 35 / 0.6);
+  }
+
+  /* The metal edge. */
+  .device-body {
+    position: relative;
+    padding: 0.8cqw;
+    border-radius: 15.4cqw;
+    background: linear-gradient(135deg, #8d928f 0%, #3d4240 22%, #747a77 48%, #2b2f2d 74%, #7f8481 100%);
+  }
+
+  /* Side buttons: action and volume on the left, power on the right. */
+  .device-body::before,
+  .device-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 0.75cqw;
+    height: 100%;
+    background-repeat: no-repeat;
+  }
+
+  .device-body::before {
+    left: -0.7cqw;
+    background-image: linear-gradient(#4a4f4c, #4a4f4c), linear-gradient(#4a4f4c, #4a4f4c),
+      linear-gradient(#4a4f4c, #4a4f4c);
+    background-position: 0 17.5%, 0 27%, 0 38.5%;
+    background-size: 100% 4.2%, 100% 8%, 100% 8%;
+    border-radius: 0.4cqw 0 0 0.4cqw;
+  }
+
+  .device-body::after {
+    right: -0.7cqw;
+    background-image: linear-gradient(#4a4f4c, #4a4f4c);
+    background-position: 0 33%;
+    background-size: 100% 12.5%;
+  }
+
+  /* The black bezel and the screen inside it. */
+  .device-screen {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 93.2 / 197.1;
+    border-width: 2.1cqw;
+    border-radius: 14.6cqw;
+  }
+
+  .device-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 12.2cqw;
+    padding: 1.2cqw 7.2cqw 0 11cqw;
+    background: var(--white);
+    color: #060707;
+    font-family: -apple-system, 'SF Pro Text', var(--text);
+    font-size: 3.85cqw;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .device-bar i {
+    position: absolute;
+    top: 2.5cqw;
+    left: 50%;
+    width: 28.5cqw;
+    height: 8.4cqw;
+    border-radius: 999px;
+    background: #060707;
+    transform: translateX(-50%);
+  }
+
+  .device-bar svg {
+    width: 15cqw;
+    height: auto;
+  }
+
+  /* White with a difference blend: dark over light screens, light over dark. */
+  .device-home {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 1.8cqw;
+    width: 30cqw;
+    height: 1.15cqw;
+    border-radius: 999px;
+    background: #fff;
+    mix-blend-mode: difference;
+    transform: translateX(-50%);
+  }
 }
 
 .people-cols {
@@ -994,8 +1178,7 @@ select {
 /* ---------- Import: bring your spreadsheets ---------- */
 
 .import {
-  padding-block: var(--section);
-  border-top: 1px solid var(--line);
+  padding-bottom: var(--section);
 }
 
 .import-grid {
@@ -1009,6 +1192,7 @@ select {
   padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem) 0 0;
   background: var(--sage);
   border-radius: 0 var(--r-stage) var(--r-stage) 0;
+  max-height: var(--fit);
   overflow: hidden;
 }
 
@@ -1082,8 +1266,7 @@ select {
 /* ---------- More: the rest of the product, as a plain list ---------- */
 
 .more {
-  padding-block: var(--section);
-  border-top: 1px solid var(--line);
+  padding-bottom: var(--section);
 }
 
 .more-list {
@@ -1432,6 +1615,22 @@ select {
 
 .sent[hidden] {
   display: none;
+}
+
+/* A form posted without JavaScript comes back to one of these two messages;
+   :target shows it with no script at all. */
+.sent:target,
+.form-status:target {
+  display: block;
+}
+
+.contact:has(.sent:target) .form {
+  display: none;
+}
+
+.sent,
+.form-status {
+  scroll-margin-top: calc(var(--header-h) + 2rem);
 }
 
 @media (max-width: 60rem) {
