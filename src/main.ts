@@ -196,6 +196,88 @@ if (
   else window.addEventListener('load', whenIdle, { once: true });
 }
 
+/* ---------- Three ways in ----------
+   The three columns double as a switch for the picture above them. While
+   nobody has chosen, the picture moves on when the rule over the active
+   heading has filled (a CSS animation, held while the section is hovered,
+   focused or off screen). Choosing one stops that for good. */
+
+const peopleView = $<HTMLElement>('.people-view');
+if (peopleView) {
+  const cols = $$<HTMLElement>('.people-col', peopleView);
+  const scenes = $$<HTMLElement>('.people-scene', peopleView);
+  const tabs = cols.map((col) => {
+    const tab = document.createElement('button');
+    const heading = $<HTMLElement>('.h3', col);
+    tab.type = 'button';
+    tab.className = 'people-tab';
+    tab.textContent = heading?.textContent ?? '';
+    heading?.replaceChildren(tab);
+    return tab;
+  });
+
+  let current = 0;
+  const show = (index: number) => {
+    current = index;
+    cols.forEach((col, i) => col.classList.toggle('is-active', i === index));
+    scenes.forEach((scene, i) => scene.classList.toggle('is-active', i === index));
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
+  };
+  show(0);
+
+  cols.forEach((col, i) =>
+    col.addEventListener('click', () => {
+      peopleView.classList.remove('is-auto');
+      show(i);
+    }),
+  );
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    peopleView.classList.add('is-auto', 'is-waiting');
+    peopleView.addEventListener('animationend', (event) => {
+      if (event.animationName === 'people-run') show((current + 1) % cols.length);
+    });
+    new IntersectionObserver(
+      ([entry]) => peopleView.classList.toggle('is-waiting', entry.intersectionRatio < 0.6),
+      { threshold: [0, 0.6, 1] },
+    ).observe(peopleView);
+  }
+}
+
+/* ---------- Statement ----------
+   Browsers with scroll-driven animation ink the sentence in from CSS alone.
+   For the rest, this sets the same --fill value from the scroll position. */
+
+const sayInk = $<HTMLElement>('.say-ink');
+if (
+  sayInk?.parentElement &&
+  !CSS.supports('animation-timeline: view()') &&
+  !matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+  const block = sayInk.parentElement;
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    // Same span as the CSS: from soon after the sentence enters at the bottom
+    // to its first line reaching just below the header.
+    const box = block.getBoundingClientRect();
+    const top = (header?.offsetHeight ?? 72) + 40;
+    const span = window.innerHeight - top;
+    const start = 0.13 * (span + box.height);
+    const fill = Math.min(1, Math.max(0, (window.innerHeight - box.top - start) / (span - start)));
+    sayInk.style.setProperty('--fill', fill.toFixed(3));
+  };
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(paint);
+    }
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  paint();
+}
+
 /* ---------- Demo form ---------- */
 
 const form = $<HTMLFormElement>('#demo-form');

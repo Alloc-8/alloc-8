@@ -699,28 +699,83 @@ select {
   padding-block: var(--section);
 }
 
-.say-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 1.5rem;
+/* One sentence, set as large as the page allows. It starts pale and takes
+   its ink from left to right as it is scrolled through: the ink is a
+   background clipped to the letters, and --fill says how far it has got.
+   Without JavaScript or scroll-driven animation it is simply all ink. */
+@property --fill {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
 }
 
 .say-text {
-  grid-column: 1 / span 9;
   font-family: var(--display);
-  font-size: var(--size-say);
+  font-size: clamp(2rem, 1.1rem + 3.9vw, 5.5rem);
   font-weight: 500;
-  line-height: 1.14;
-  letter-spacing: -0.02em;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   text-wrap: pretty;
 }
 
-.say-text.quiet {
-  color: var(--ink-2);
+.say-ink {
+  --fill: 1;
+  --pale: #818d87;
+  --soft: 1.5em;
 }
 
-.say-text + .say-text {
-  margin-top: 0.7em;
+/* The product name never breaks at its hyphen. */
+.say-ink .keep {
+  white-space: nowrap;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .say-ink {
+    background-image: linear-gradient(90deg, var(--ink) calc(100% - var(--soft)), transparent),
+      linear-gradient(var(--pale), var(--pale));
+    background-repeat: no-repeat;
+    background-size: calc(var(--fill) * (100% + var(--soft))) 100%, 100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The inking starts soon after the sentence comes up from the bottom of
+       the screen and ends as its first line is about to slide under the
+       header. The inset moves the top of the "screen" down to that point. */
+    .say-text {
+      view-timeline: --say block;
+      view-timeline-inset: calc(var(--header-h) + 2.5rem) 0px;
+    }
+
+    .say-ink {
+      animation: say-fill linear both;
+      animation-timeline: --say;
+      animation-range: cover 13% exit 0%;
+    }
+  }
+}
+
+@keyframes say-fill {
+  from {
+    --fill: 0;
+  }
+
+  to {
+    --fill: 1;
+  }
+}
+
+@media (forced-colors: active), print {
+  .say-ink {
+    background: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+  }
 }
 
 .say-list {
@@ -747,10 +802,6 @@ select {
 }
 
 @media (max-width: 60rem) {
-  .say-text {
-    grid-column: 1 / -1;
-  }
-
   .say-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 1.5rem;
@@ -1073,15 +1124,41 @@ select {
   padding-bottom: var(--section);
 }
 
+/* The picture and the three columns under it share one screen. Each column
+   is a way in; choosing one (or waiting) changes the picture above. */
+.people-view {
+  margin-top: clamp(2rem, 4.5vw, 4rem);
+}
+
 .people-stage {
   position: relative;
-  margin-top: clamp(2.5rem, 6vw, 5rem);
   margin-right: var(--edge);
-  padding: clamp(1.25rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem) 0 0;
+  aspect-ratio: 16 / 10;
   background: var(--sage);
   border-radius: 0 var(--r-stage) var(--r-stage) 0;
-  max-height: var(--fit);
   overflow: hidden;
+  container-type: size;
+}
+
+.people-scene {
+  position: absolute;
+  inset: 0;
+  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 4.5rem) 0 0;
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0) scale(0.985);
+  transform-origin: 50% 100%;
+  transition: opacity 420ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+.people-scene.is-active {
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
+}
+
+.people-scene.is-phones {
+  padding: 0;
 }
 
 .people-window {
@@ -1097,15 +1174,26 @@ select {
   width: 100%;
 }
 
-/* The phone stands in front of the portal and runs off the bottom of the stage.
-   Its width is capped by the stage height so its top is always in view. */
+/* Two phones, sized from the stage so their tops are always in view and
+   they run off its bottom edge. */
+.people-phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5%;
+  height: 100%;
+  padding-top: 7%;
+}
+
 .phone {
-  position: absolute;
-  right: clamp(1.25rem, 7vw, 8rem);
-  bottom: 0;
-  width: min(clamp(9rem, 22vw, 20rem), calc(var(--fit) * 0.46));
+  flex: none;
+  width: 30%;
+  width: min(34cqw, 76cqh, 21rem);
   container-type: inline-size;
-  transform: translateY(12%);
+}
+
+.phone + .phone {
+  margin-top: 6%;
 }
 
 /* ---------- Phone frame ----------
@@ -1240,17 +1328,127 @@ select {
 .people-cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem clamp(1.5rem, 4vw, 4.5rem);
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  gap: 2rem clamp(1.5rem, 4vw, 4.5rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
 }
 
-.people-cols .h3 {
-  padding-top: 1.25rem;
-  border-top: 1.5px solid var(--ink);
+/* A rule over each heading. With JavaScript the rule of the way in on show
+   is solid ink, and while the pictures change by themselves it fills up
+   to show how long is left. */
+.people-col .h3 {
+  position: relative;
+  padding-top: 1.125rem;
 }
 
-.people-cols .prose {
-  margin-top: 0.875rem;
+.people-col .h3::before,
+.people-col .h3::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.people-col .h3::before {
+  background: var(--line);
+}
+
+.people-col .h3::after {
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+
+.people-col .prose {
+  margin-top: 0.75rem;
+}
+
+.people-col .ticks {
+  margin-top: 0.75rem;
+}
+
+.people-col .ticks li {
+  padding-block: 0.3125rem;
+}
+
+.people-col .ticks li::before {
+  top: 0.6875rem;
+}
+
+.people-tab {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.js .people-col {
+  cursor: pointer;
+}
+
+.js .people-col .h3 {
+  color: #66726d;
+  transition: color 300ms var(--ease-out);
+}
+
+.js .people-col.is-active .h3,
+.js .people-col:hover .h3 {
+  color: var(--ink);
+}
+
+.js .people-col .h3::after {
+  transform: scaleX(0);
+  transition: transform 300ms var(--ease-out);
+}
+
+.js .people-col.is-active .h3::after {
+  transform: scaleX(1);
+}
+
+.js .people-view.is-auto .people-col.is-active .h3::after {
+  animation: people-run 6s linear both;
+}
+
+/* Hold the change while someone is reading, tabbing through, or elsewhere. */
+.js .people-view.is-auto:hover .h3::after,
+.js .people-view.is-auto:focus-within .h3::after,
+.js .people-view.is-waiting .h3::after {
+  animation-play-state: paused;
+}
+
+@keyframes people-run {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* On a wide screen the picture takes whatever height the columns leave. */
+@media (min-width: 56.01rem) {
+  .people-view {
+    display: flex;
+    flex-direction: column;
+    height: var(--fit);
+    min-height: 35rem;
+  }
+
+  .people-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .people-cols {
+    flex: none;
+    width: 100%;
+  }
 }
 
 .ticks {
@@ -1276,9 +1474,53 @@ select {
   transform: rotate(-45deg);
 }
 
+/* On a narrow screen the three headings become a row of tabs, and only the
+   chosen one shows its text. Without JavaScript all three are listed. */
 @media (max-width: 56rem) {
   .people-cols {
     grid-template-columns: 1fr;
+  }
+
+  .js .people-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 0.875rem;
+  }
+
+  .js .people-col {
+    display: contents;
+  }
+
+  .js .people-col .h3 {
+    grid-row: 1;
+    font-size: clamp(1rem, 0.7rem + 1.6vw, 1.375rem);
+    line-height: 1.12;
+  }
+
+  .js .people-col:nth-child(1) .h3 {
+    grid-column: 1;
+  }
+
+  .js .people-col:nth-child(2) .h3 {
+    grid-column: 2;
+  }
+
+  .js .people-col:nth-child(3) .h3 {
+    grid-column: 3;
+  }
+
+  .js .people-col .prose,
+  .js .people-col .ticks {
+    display: none;
+    grid-column: 1 / -1;
+  }
+
+  .js .people-col.is-active .prose,
+  .js .people-col.is-active .ticks {
+    display: block;
+  }
+
+  .js .people-col .prose {
+    margin-top: 1.25rem;
   }
 }
 
@@ -1345,6 +1587,10 @@ select {
 }
 
 @media (max-width: 40rem) {
+  .people-stage {
+    aspect-ratio: 4 / 3;
+  }
+
   .people-window {
     aspect-ratio: 1 / 1;
   }
@@ -1353,11 +1599,6 @@ select {
     width: 210%;
     max-width: none;
     margin-left: -46%;
-  }
-
-  .phone {
-    right: 1.25rem;
-    width: 38%;
   }
 
   .import-window {
