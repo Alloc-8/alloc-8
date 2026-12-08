@@ -30,6 +30,7 @@ Cloudflare Pages builds with `npm run build` and serves `dist/`.
 | `brand/` | Source logos |
 | `scripts/build-images.mjs` | Regenerates `src/img/` and the icons in `public/` |
 | `scripts/og/` | The page that the social sharing image is a picture of. `npm run og` re-renders it with Chrome |
+| `src/video/` | The hero film in three sizes; the page picks one to suit the screen. They are made in a separate project kept outside this repo (`alloc-8-film`, next to this folder), which has its own README |
 | `functions/api/join.ts` | Cloudflare Pages Function that emails the demo form through Resend |
 | `public/` | Files served as they are: icons, `robots.txt`, `sitemap.xml`, `_headers`, the sharing image |
 

@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
       document.documentElement.classList.add('js');
+      // The hero film plays only where motion is welcome and data is not being saved.
+      // Deciding it here, before the first paint, keeps the layout from shifting later.
+      var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+      if (!slow && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('film-on');
+      }
     </script>
 
     <title>Clinical Placement Software for UK Universities | Alloc-8</title>
@@ -275,6 +281,23 @@
                 fetchpriority="high"
               />
             </picture>
+          </div>
+          <div class="film" id="hero-film" hidden>
+            <video
+              class="film-video"
+              muted
+              playsinline
+              loop
+              preload="none"
+              disablepictureinpicture
+              disableremoteplayback
+              aria-label="A short silent film of Alloc-8 in use: the home screen, adding dates to a placement calendar, a student's allocation score, who received a message, and a student's hours on a phone."
+            ></video>
+            <div class="film-bar" aria-hidden="true"><span></span></div>
+            <button class="film-toggle" type="button" aria-label="Play the film">
+              <svg class="film-icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.2" /><rect x="13.5" y="5" width="4" height="14" rx="1.2" /></svg>
+              <svg class="film-icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.3-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7Z" /></svg>
+            </button>
           </div>
         </div>
       </section>

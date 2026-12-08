@@ -1,8 +1,13 @@
 /**
  * Everything on the page works without this file: the content is plain HTML.
  * This adds the sticky header state, the phone menu, the screenshot tour that
- * follows the scroll, and sending the demo form without leaving the page.
+ * follows the scroll, the hero film, and sending the demo form without
+ * leaving the page.
  */
+
+import film1440 from './video/alloc8-tour-1440.mp4';
+import film1080 from './video/alloc8-tour-1080.mp4';
+import film720 from './video/alloc8-tour-720.mp4';
 
 const $ = <T extends Element>(selector: string, root: ParentNode = document) =>
   root.querySelector<T>(selector);
@@ -93,6 +98,102 @@ if (steps.length && 'IntersectionObserver' in window) {
     { rootMargin: '-50% 0px -50% 0px' }
   );
   steps.forEach((step) => watcher.observe(step));
+}
+
+/* ---------- Hero film ----------
+   The still picture is what the page loads with. Once everything else has
+   arrived, the film is fetched in the background and laid over the picture;
+   it plays while at least half of it is on screen and pauses when it is not.
+   `film-on` is set in the page head, and is missing where the visitor has
+   asked for less motion or less data. */
+
+const film = $<HTMLElement>('#hero-film');
+const filmVideo = film ? $<HTMLVideoElement>('video', film) : null;
+const filmButton = film ? $<HTMLButtonElement>('.film-toggle', film) : null;
+const filmBar = film ? $<HTMLElement>('.film-bar span', film) : null;
+
+if (
+  film &&
+  filmVideo &&
+  filmButton &&
+  filmBar &&
+  document.documentElement.classList.contains('film-on') &&
+  'IntersectionObserver' in window
+) {
+  let loaded = false;
+  let inView = false;
+  let stopped = false; // the visitor pressed pause, or the browser refused to autoplay
+  let frame = 0;
+
+  const play = () => {
+    filmVideo.play().catch(() => {
+      // Autoplay is blocked (Low Power Mode, for one): leave the button to start it.
+      stopped = true;
+    });
+  };
+
+  const sync = () => {
+    if (!loaded) return;
+    if (inView && !stopped && !document.hidden) play();
+    else filmVideo.pause();
+  };
+
+  const tick = () => {
+    if (filmVideo.duration) filmBar.style.setProperty('--played', String(filmVideo.currentTime / filmVideo.duration));
+    frame = requestAnimationFrame(tick);
+  };
+
+  const load = () => {
+    const stage = film.parentElement;
+    const pixels = (stage ? stage.clientWidth : window.innerWidth) * (window.devicePixelRatio || 1);
+    // The smallest file that still looks sharp at the size it is shown.
+    filmVideo.src = pixels > 2200 ? film1440 : pixels > 1400 ? film1080 : film720;
+    filmVideo.preload = 'auto';
+    filmVideo.load();
+    film.hidden = false;
+    loaded = true;
+    sync();
+  };
+
+  filmVideo.addEventListener('playing', () => {
+    film.classList.add('is-on', 'is-playing');
+    filmButton.setAttribute('aria-label', 'Pause the film');
+    cancelAnimationFrame(frame);
+    tick();
+  });
+
+  filmVideo.addEventListener('pause', () => {
+    film.classList.remove('is-playing');
+    filmButton.setAttribute('aria-label', 'Play the film');
+    cancelAnimationFrame(frame);
+  });
+
+  // If the file cannot be played, go back to the picture alone.
+  filmVideo.addEventListener('error', () => {
+    cancelAnimationFrame(frame);
+    film.hidden = true;
+  });
+
+  filmButton.addEventListener('click', () => {
+    stopped = !filmVideo.paused;
+    if (stopped) filmVideo.pause();
+    else play();
+  });
+
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.intersectionRatio >= 0.5;
+      sync();
+    },
+    { threshold: [0, 0.5, 1] },
+  ).observe(film.parentElement ?? film);
+
+  document.addEventListener('visibilitychange', sync);
+
+  const whenIdle = () =>
+    'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 2500 }) : setTimeout(load, 300);
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, { once: true });
 }
 
 /* ---------- Demo form ---------- */
