@@ -1,19 +1,11 @@
-import { defineConfig } from 'vite'
-import path from 'path'
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
 
+// The site is one static page: index.html holds all the content, so search
+// engines and people without JavaScript get everything. Vite only bundles the
+// CSS, the small script and the images.
 export default defineConfig({
-  plugins: [
-    // The React and Tailwind plugins are both required for Make, even if
-    // Tailwind is not being actively used – do not remove them
-    react(),
-    tailwindcss(),
-  ],
-  resolve: {
-    alias: {
-      // Alias @ to the src directory
-      '@': path.resolve(__dirname, './src'),
-    },
+  build: {
+    target: 'es2020',
+    assetsInlineLimit: 2048,
   },
-})
+});
