@@ -52,7 +52,7 @@ them if you change a colour.
 ## The demo form
 
 `functions/api/join.ts` needs the `RESEND_API_KEY` environment variable set in
-Cloudflare Pages. It sends to `info@alloc-8.co.uk`. To try it locally:
+Cloudflare Pages. It sends to `info@cyber-panda.co.uk`. To try it locally:
 
 ```sh
 npm run build

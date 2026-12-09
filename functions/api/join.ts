@@ -7,7 +7,7 @@ import { Resend } from "resend";
 
 type Env = { RESEND_API_KEY?: string };
 
-const TO = ["info@alloc-8.co.uk"];
+const TO = ["info@cyber-panda.co.uk"];
 const FROM = "Alloc-8 <no-reply@alloc-8.co.uk>";
 
 const LIMITS = {
