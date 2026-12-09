@@ -778,42 +778,6 @@ select {
   }
 }
 
-.say-list {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 1.5rem;
-  margin-top: clamp(2.5rem, 6vw, 5rem);
-  border-top: 1px solid var(--line);
-}
-
-.say-list li {
-  padding-top: 1rem;
-  color: var(--ink-2);
-}
-
-.say-list strong {
-  display: block;
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-@media (max-width: 60rem) {
-  .say-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 1.5rem;
-  }
-}
-
-@media (max-width: 30rem) {
-  .say-list {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---------- Section heads ---------- */
 
 .section-head {
@@ -1083,11 +1047,6 @@ select {
 
   .js .shot.is-active .shot-detail {
     transform: none;
-  }
-
-  .js .shot-detail.is-right {
-    left: auto;
-    right: 6%;
   }
 
   /* Tall or square crops get a narrower card so they don't cover the window. */
