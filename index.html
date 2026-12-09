@@ -1,143 +1,993 @@
-<!DOCTYPE html>
-<html lang="en" prefix="og: https://ogp.me/ns#">
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      document.documentElement.classList.add('js');
+      // The hero film plays only where motion is welcome and data is not being saved.
+      // Deciding it here, before the first paint, keeps the layout from shifting later.
+      var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+      if (!slow && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('film-on');
+      }
+    </script>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinical Placement Software for UK Universities | Alloc-8</title>
+    <meta
+      name="description"
+      content="Alloc-8 is placement management software for UK universities. Plan the placement year, agree capacity with providers, allocate students and track practice hours in one place."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://alloc-8.co.uk/" />
 
-  <!-- Primary SEO -->
-  <title>Alloc-8 | Clinical Placement Management Software for Universities</title>
-  <meta name="description"
-    content="Alloc-8 is a clinical placement management platform built for universities. Streamline student allocation, automate scheduling, and ensure compliance tracking for healthcare education programs." />
-  <meta name="keywords"
-    content="clinical placement management, university placement software, healthcare education, student placement allocation, clinical rotation scheduling, nursing placement management, medical student placements, compliance tracking healthcare, placement coordination university, allied health placements" />
-  <meta name="author" content="Alloc-8" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <link rel="canonical" href="https://alloc-8.co.uk/" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#f3f7f4" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://alloc-8.co.uk/" />
-  <meta property="og:title" content="Alloc-8 | Clinical Placement Management for Universities" />
-  <meta property="og:description"
-    content="A smarter way to manage clinical placements. Streamlined allocation, seamless coordination, and complete visibility — built for modern healthcare education." />
-  <meta property="og:site_name" content="Alloc-8" />
-  <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alloc-8" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://alloc-8.co.uk/" />
+    <meta property="og:title" content="Alloc-8: clinical placement software for UK universities" />
+    <meta
+      property="og:description"
+      content="Plan the placement year, agree capacity with providers, allocate students and track practice hours in one place."
+    />
+    <meta property="og:image" content="https://alloc-8.co.uk/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Alloc-8: every student placed, every hour counted. A screenshot of the Alloc-8 placement calendar."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alloc-8: clinical placement software for UK universities" />
+    <meta
+      name="twitter:description"
+      content="Plan the placement year, agree capacity with providers, allocate students and track practice hours in one place."
+    />
+    <meta name="twitter:image" content="https://alloc-8.co.uk/og-image.png" />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Alloc-8 | Clinical Placement Management for Universities" />
-  <meta name="twitter:description"
-    content="A smarter way to manage clinical placements. Streamlined allocation, seamless coordination, and complete visibility — built for modern healthcare education." />
+    <link rel="preload" as="font" type="font/woff2" href="./src/fonts/radio-canada-big-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./src/fonts/radio-canada-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="./src/styles/main.css" />
 
-  <!-- Additional SEO signals -->
-  <meta name="application-name" content="Alloc-8" />
-  <meta name="theme-color" content="#fafaf8" />
-  <meta name="color-scheme" content="light" />
-  <meta name="format-detection" content="telephone=no" />
-
-  <!-- Preconnect to external resources for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-  <!-- JSON-LD Structured Data: Organization -->
-  <script type="application/ld+json">
+    <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Alloc-8",
-      "url": "https://alloc-8.co.uk",
-      "description": "Clinical placement management software for universities and healthcare education providers.",
-      "foundingDate": "2025",
-      "areaServed": {
-        "@type": "Place",
-        "name": "United Kingdom"
-      },
-      "knowsAbout": [
-        "Clinical Placement Management",
-        "Healthcare Education",
-        "Student Allocation",
-        "Compliance Tracking",
-        "University Placement Coordination"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://alloc-8.co.uk/#organisation",
+          "name": "Alloc-8",
+          "url": "https://alloc-8.co.uk/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://alloc-8.co.uk/icon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "email": "info@cyber-panda.co.uk",
+          "areaServed": "GB",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "info@cyber-panda.co.uk",
+            "areaServed": "GB",
+            "availableLanguage": "en-GB"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://alloc-8.co.uk/#website",
+          "url": "https://alloc-8.co.uk/",
+          "name": "Alloc-8",
+          "inLanguage": "en-GB",
+          "publisher": {
+            "@id": "https://alloc-8.co.uk/#organisation"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://alloc-8.co.uk/#webpage",
+          "url": "https://alloc-8.co.uk/",
+          "name": "Clinical Placement Software for UK Universities | Alloc-8",
+          "isPartOf": {
+            "@id": "https://alloc-8.co.uk/#website"
+          },
+          "about": {
+            "@id": "https://alloc-8.co.uk/#software"
+          },
+          "inLanguage": "en-GB",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://alloc-8.co.uk/og-image.png",
+            "width": 1200,
+            "height": 630
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://alloc-8.co.uk/#software",
+          "name": "Alloc-8",
+          "url": "https://alloc-8.co.uk/",
+          "applicationCategory": "BusinessApplication",
+          "applicationSubCategory": "Clinical placement management software",
+          "operatingSystem": "Web browser",
+          "description": "Placement management software for universities that teach healthcare courses. Plan the placement calendar, collect capacity from providers, allocate students, send messages and track practice hours.",
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "University placement teams",
+            "geographicArea": {
+              "@type": "Country",
+              "name": "United Kingdom"
+            }
+          },
+          "featureList": [
+            "Placement calendar",
+            "Provider capacity requests",
+            "Student allocation with scored matching",
+            "Messages by email and in the app",
+            "Timesheets and practice hours",
+            "Forms, audits and reports",
+            "Student portal",
+            "Placement provider portal"
+          ],
+          "screenshot": "https://alloc-8.co.uk/og-image.png",
+          "publisher": {
+            "@id": "https://alloc-8.co.uk/#organisation"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://alloc-8.co.uk/#faq",
+          "isPartOf": {
+            "@id": "https://alloc-8.co.uk/#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Alloc-8?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Alloc-8 is placement management software for universities that teach healthcare courses. Placement teams use it to plan the placement calendar, collect capacity from providers, allocate students, send messages and track practice hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which courses is it for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Any programme with practice placements, such as nursing, midwifery, paramedic science and allied health courses. You set up your own subjects, programmes and levels, with the hours and experiences each one needs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does allocation work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You set rules for the programme and the group, and Alloc-8 scores each student against the providers they could go to. Every score can be opened to see the rules it met, the travel distance and time, and the student's DBS and occupational health status. You review the matches, change any by hand, then run the allocation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we bring in our existing spreadsheets?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can import programmes, placement providers, staff, students and placements from Excel or CSV files. Alloc-8 suggests which field each column fills, you correct anything it got wrong, and a check shows the records that would fail before anything is saved."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What do placement providers need to do?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Providers get their own sign-in. They answer your capacity requests, see the students allocated to them and exchange messages with you. There is nothing to install."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do students record their hours?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Students log each shift on their phone or computer and send it to their supervisor to sign off. They can see their hours signed off, waiting and remaining, and download a statement."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Alloc-8 accessible?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We build Alloc-8 to the WCAG 2.2 AA standard and keep testing against it. It works on phones, tablets and desktops, with light and dark themes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do we get started?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Book a demo. We'll show you Alloc-8, talk through how you run placements today and agree a plan for setting up your university's site."
+              }
+            }
+          ]
+        }
       ]
     }
     </script>
+  </head>
 
-  <!-- JSON-LD Structured Data: SoftwareApplication -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Alloc-8",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Education Management Software",
-      "operatingSystem": "Web",
-      "description": "Alloc-8 streamlines clinical placement management for universities. Automate student allocation, coordinate schedules across healthcare sites, and track compliance — all in one platform designed for nursing, medical, and allied health programs.",
-      "offers": {
-        "@type": "Offer",
-        "availability": "https://schema.org/PreOrder",
-        "description": "Join the waitlist — launching 2026"
-      },
-      "featureList": [
-        "Student placement allocation and management",
-        "Smart scheduling across clinical sites",
-        "Compliance and documentation tracking",
-        "Real-time placement visibility for coordinators",
-        "Multi-program support for nursing, medical, and allied health"
-      ],
-      "audience": {
-        "@type": "EducationalAudience",
-        "educationalRole": "administrator",
-        "audienceType": "University placement coordinators, healthcare education administrators"
-      }
-    }
-    </script>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-  <!-- JSON-LD Structured Data: WebPage -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Alloc-8 — Clinical Placement Management Software for Universities",
-      "description": "Join the Alloc-8 waitlist. A smarter way for universities to manage clinical placements with streamlined allocation, smart scheduling, and compliance tracking.",
-      "url": "https://alloc-8.co.uk",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "Alloc-8",
-        "url": "https://alloc-8.co.uk/"
-      },
-      "about": {
-        "@type": "Thing",
-        "name": "Clinical Placement Management",
-        "description": "Software solutions for managing student clinical placements in university healthcare education programs"
-      },
-      "significantLink": "https://alloc-8.co.uk/#waitlist-form"
-    }
-    </script>
-</head>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="/" aria-label="Alloc-8 home">
+          <img src="./src/img/brand/alloc8-mark.webp" width="144" height="125" alt="" />
+          <span>Alloc-8</span>
+        </a>
+        <nav aria-label="Main">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+          <ul class="nav-list" id="nav-list">
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#people">Who it's for</a></li>
+            <li><a href="#import">Your spreadsheets</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-ink btn-small" href="#contact">Book a demo</a>
+      </div>
+    </header>
 
-<body>
-  <!-- SEO: noscript fallback for crawlers that don't execute JS -->
-  <noscript>
-    <div style="padding: 2rem; font-family: sans-serif; max-width: 800px; margin: 0 auto;">
-      <h1>Alloc-8 — Clinical Placement Management Software for Universities</h1>
-      <p>Alloc-8 is a clinical placement management platform built for universities and healthcare education providers.
-        Streamline student allocation, automate scheduling, and ensure compliance tracking for nursing, medical, and
-        allied health programs.</p>
-      <h2>Key Features</h2>
-      <ul>
-        <li><strong>Student Management</strong> — Allocate and track students across clinical placement sites</li>
-        <li><strong>Smart Scheduling</strong> — Automate rotation scheduling across multiple healthcare facilities</li>
-        <li><strong>Compliance Tracking</strong> — Monitor documentation, certifications, and regulatory requirements
-        </li>
-      </ul>
-      <p>Coming 2026. Join the waitlist at <a href="https://alloc-8.co.uk">alloc-8.co.uk</a></p>
-    </div>
-  </noscript>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <h1 class="h1 hero-title" id="hero-title">
+            <span>Clinical placement software for universities.</span>
+            <span class="quiet">Every student placed, every hour counted.</span>
+          </h1>
+          <div class="hero-meta">
+            <p class="lead">
+              Alloc-8 gives your placement team one place to plan the year, agree capacity with providers, allocate
+              whole cohorts and keep practice hours signed off.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-ink" href="#contact">Book a demo</a>
+              <a class="btn btn-line" href="#how">See how it works</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <div class="hero-window">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="./src/img/dashboard-800.avif 800w, ./src/img/dashboard-1280.avif 1280w, ./src/img/dashboard-1920.avif 1920w, ./src/img/dashboard-2560.avif 2560w"
+                sizes="(min-width: 105rem) 92rem, 92vw"
+              />
+              <img
+                src="./src/img/dashboard-1280.webp"
+                srcset="./src/img/dashboard-800.webp 800w, ./src/img/dashboard-1280.webp 1280w, ./src/img/dashboard-1920.webp 1920w, ./src/img/dashboard-2560.webp 2560w"
+                sizes="(min-width: 105rem) 92rem, 92vw"
+                width="2560"
+                height="1600"
+                alt="The Alloc-8 home screen for a university placement team: 1,248 students, 86 placement providers and 30 active groups, with upcoming placement schedules and groups awaiting confirmation."
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <div class="film" id="hero-film" hidden>
+            <video
+              class="film-video"
+              muted
+              playsinline
+              loop
+              preload="none"
+              disablepictureinpicture
+              disableremoteplayback
+              aria-label="A short silent film of Alloc-8 in use: the home screen, adding dates to a placement calendar, a student's allocation score, who received a message, and a student's hours on a phone."
+            ></video>
+            <div class="film-bar" aria-hidden="true"><span></span></div>
+            <button class="film-toggle" type="button" aria-label="Play the film">
+              <svg class="film-icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.2" /><rect x="13.5" y="5" width="4" height="14" rx="1.2" /></svg>
+              <svg class="film-icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.3-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7Z" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
 
+      <section class="say" aria-labelledby="say-title">
+        <div class="wrap">
+          <h2 class="sr-only" id="say-title">Why placement teams use Alloc-8</h2>
+          <p class="say-text">
+            <span class="say-ink">Instead of spreadsheets, long email threads and a very good memory, <span class="keep">Alloc-8</span> keeps your students, providers, dates and hours in one system, so the whole team works from the same picture.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="tour-section" id="how" aria-labelledby="how-title">
+        <div class="tour" style="--steps: 6">
+          <header class="tour-head">
+            <h2 class="h2" id="how-title">A placement year, start to finish</h2>
+            <p class="lead">Six jobs every placement team does, in the order they happen.</p>
+          </header>
+          <article class="step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <h3 class="h3"><span class="sr-only">Step 1: </span>Plan the placement calendar</h3>
+            <p class="prose">
+              Lay out the academic year for each group: teaching weeks, placement blocks and breaks, month by month
+              from August to July.
+            </p>
+            <ul class="facts">
+              <li>Add a block of dates in a few clicks, with a warning if it overlaps another.</li>
+              <li>Export the year as an Excel wall planner, for one group or a whole subject.</li>
+            </ul>
+          </article>
+          <figure class="shot">
+            <div class="shot-clip">
+              <div class="shot-window">
+                <picture>
+                  <source type="image/avif" srcset="./src/img/calendar-800.avif 800w, ./src/img/calendar-1280.avif 1280w, ./src/img/calendar-1920.avif 1920w" sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw" />
+                  <img
+                    src="./src/img/calendar-1280.webp"
+                    srcset="./src/img/calendar-800.webp 800w, ./src/img/calendar-1280.webp 1280w, ./src/img/calendar-1920.webp 1920w"
+                    sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw"
+                    width="1920"
+                    height="1533"
+                    alt="The Alloc-8 placement calendar for an adult nursing group: twelve months from August to July with teaching weeks in green, placement blocks in navy and breaks in blue."
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <div class="shot-detail is-narrow">
+              <picture>
+                <source type="image/avif" srcset="./src/img/calendar-add-date-560.avif 560w, ./src/img/calendar-add-date-1024.avif 1024w" sizes="(min-width: 64rem) 22rem, 1px" />
+                <img
+                  src="./src/img/calendar-add-date-1024.webp"
+                  srcset="./src/img/calendar-add-date-560.webp 560w, ./src/img/calendar-add-date-1024.webp 1024w"
+                  sizes="(min-width: 64rem) 22rem, 1px"
+                  width="1024"
+                  height="937"
+                  alt="The Add Date Range box in Alloc-8 warning that a new placement block overlaps an existing teaching block."
+                  loading="lazy" decoding="async"
+                />
+              </picture>
+            </div>
+          </figure>
+
+          <article class="step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <h3 class="h3"><span class="sr-only">Step 2: </span>Ask providers for places</h3>
+            <p class="prose">
+              Send every provider the same simple question: how many students can you take, and when? They answer in
+              their own portal, and you can see who has replied.
+            </p>
+            <ul class="facts">
+              <li>See who has responded, who has only looked and who has declined.</li>
+              <li>Chase the quiet ones with one button.</li>
+              <li>Approve an offer and those places are ready to allocate straight away.</li>
+            </ul>
+          </article>
+          <figure class="shot">
+            <div class="shot-clip">
+              <div class="shot-window">
+                <picture>
+                  <source type="image/avif" srcset="./src/img/source-placements-800.avif 800w, ./src/img/source-placements-1280.avif 1280w, ./src/img/source-placements-1920.avif 1920w" sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw" />
+                  <img
+                    src="./src/img/source-placements-1280.webp"
+                    srcset="./src/img/source-placements-800.webp 800w, ./src/img/source-placements-1280.webp 1280w, ./src/img/source-placements-1920.webp 1920w"
+                    sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw"
+                    width="1920"
+                    height="1113"
+                    alt="The Source Placements screen in Alloc-8: a capacity request for adult nursing spring placements sent to six providers, showing which have responded, viewed or declined, with a Chase button."
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <div class="shot-detail">
+              <picture>
+                <source type="image/avif" srcset="./src/img/provider-reply-560.avif 560w, ./src/img/provider-reply-1120.avif 1120w" sizes="(min-width: 64rem) 34rem, 1px" />
+                <img
+                  src="./src/img/provider-reply-1120.webp"
+                  srcset="./src/img/provider-reply-560.webp 560w, ./src/img/provider-reply-1120.webp 1120w"
+                  sizes="(min-width: 64rem) 34rem, 1px"
+                  width="1120"
+                  height="282"
+                  alt="What a placement provider sees: a table asking how many students they can take in each placement window."
+                  loading="lazy" decoding="async"
+                />
+              </picture>
+            </div>
+          </figure>
+
+          <article class="step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <h3 class="h3"><span class="sr-only">Step 3: </span>Allocate the whole cohort</h3>
+            <p class="prose">
+              Set your rules, then let Alloc-8 match each student to a placement that fits. You see every option and
+              its score before anything is final.
+            </p>
+            <ul class="facts">
+              <li>Open any score to see the rules it met, the travel distance and time, and DBS and occupational health status.</li>
+              <li>Pin a match by hand before the run, and reassign or revert after it.</li>
+              <li>Send the finished allocation to providers to confirm.</li>
+            </ul>
+          </article>
+          <figure class="shot">
+            <div class="shot-clip">
+              <div class="shot-window">
+                <picture>
+                  <source type="image/avif" srcset="./src/img/allocation-800.avif 800w, ./src/img/allocation-1280.avif 1280w, ./src/img/allocation-1920.avif 1920w" sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw" />
+                  <img
+                    src="./src/img/allocation-1280.webp"
+                    srcset="./src/img/allocation-800.webp 800w, ./src/img/allocation-1280.webp 1280w, ./src/img/allocation-1920.webp 1920w"
+                    sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw"
+                    width="1920"
+                    height="1361"
+                    alt="The Forecast Allocation screen in Alloc-8 on the Capacity Match step: each student listed against the providers they could go to, with capacity, environment, experience and a match score, and a Run allocation button."
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <div class="shot-detail is-narrow">
+              <picture>
+                <source type="image/avif" srcset="./src/img/allocation-score-560.avif 560w, ./src/img/allocation-score-1020.avif 1020w" sizes="(min-width: 64rem) 22rem, 1px" />
+                <img
+                  src="./src/img/allocation-score-1020.webp"
+                  srcset="./src/img/allocation-score-560.webp 560w, ./src/img/allocation-score-1020.webp 1020w"
+                  sizes="(min-width: 64rem) 22rem, 1px"
+                  width="1020"
+                  height="1250"
+                  alt="A score breakdown for one student and provider: DBS and occupational health active, points for base, NHS, rules and distance, the rules met, and travel of 6.5 km in 24 minutes."
+                  loading="lazy" decoding="async"
+                />
+              </picture>
+            </div>
+          </figure>
+
+          <article class="step">
+            <span class="step-n" aria-hidden="true">4</span>
+            <h3 class="h3"><span class="sr-only">Step 4: </span>Tell providers and students</h3>
+            <p class="prose">
+              Write a message once and send it by email and inside Alloc-8. Templates fill in the names, dates and
+              placement details for you.
+            </p>
+            <ul class="facts">
+              <li>Preview the message as one recipient will see it, on desktop or mobile.</li>
+              <li>See who it reached and who has read it, and retry any that failed.</li>
+            </ul>
+          </article>
+          <figure class="shot">
+            <div class="shot-clip">
+              <div class="shot-window">
+                <picture>
+                  <source type="image/avif" srcset="./src/img/messages-800.avif 800w, ./src/img/messages-1280.avif 1280w, ./src/img/messages-1920.avif 1920w" sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw" />
+                  <img
+                    src="./src/img/messages-1280.webp"
+                    srcset="./src/img/messages-800.webp 800w, ./src/img/messages-1280.webp 1280w, ./src/img/messages-1920.webp 1920w"
+                    sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw"
+                    width="1920"
+                    height="1479"
+                    alt="Writing a message in Alloc-8: three placement providers chosen as recipients on the left and a preview of the email as one recipient will see it on the right."
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <div class="shot-detail">
+              <picture>
+                <source type="image/avif" srcset="./src/img/messages-delivery-560.avif 560w, ./src/img/messages-delivery-1120.avif 1120w" sizes="(min-width: 64rem) 34rem, 1px" />
+                <img
+                  src="./src/img/messages-delivery-1120.webp"
+                  srcset="./src/img/messages-delivery-560.webp 560w, ./src/img/messages-delivery-1120.webp 1120w"
+                  sizes="(min-width: 64rem) 34rem, 1px"
+                  width="1540"
+                  height="741"
+                  alt="Delivery status for a sent message: four recipients, three delivered by email and one failed with a Retry button, each marked read or unread in Alloc-8."
+                  loading="lazy" decoding="async"
+                />
+              </picture>
+            </div>
+          </figure>
+
+          <article class="step">
+            <span class="step-n" aria-hidden="true">5</span>
+            <h3 class="h3"><span class="sr-only">Step 5: </span>Track placement hours</h3>
+            <p class="prose">
+              Students log their shifts and send them to their supervisor to sign off. You see required, signed-off
+              and remaining hours for every student.
+            </p>
+            <ul class="facts">
+              <li>Each student is flagged as on track, behind or at risk.</li>
+              <li>Chase supervisors who have shifts waiting.</li>
+              <li>Students can download a statement of their hours.</li>
+            </ul>
+          </article>
+          <figure class="shot">
+            <div class="shot-clip">
+              <div class="shot-window">
+                <picture>
+                  <source type="image/avif" srcset="./src/img/timesheets-800.avif 800w, ./src/img/timesheets-1280.avif 1280w, ./src/img/timesheets-1920.avif 1920w" sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw" />
+                  <img
+                    src="./src/img/timesheets-1280.webp"
+                    srcset="./src/img/timesheets-800.webp 800w, ./src/img/timesheets-1280.webp 1280w, ./src/img/timesheets-1920.webp 1920w"
+                    sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw"
+                    width="1920"
+                    height="1581"
+                    alt="The Timesheets tracker in Alloc-8: students listed with their provider, placement dates, an On track, Behind or At risk flag, and required, signed off, waiting and remaining hours."
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <div class="shot-detail is-phone">
+              <div class="device">
+                <div class="device-body">
+                  <div class="device-screen">
+                    <div class="device-bar" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 66 13" fill="currentColor" focusable="false"><rect x="0" y="8" width="3" height="4.5" rx="0.8"/><rect x="5" y="5.8" width="3" height="6.7" rx="0.8"/><rect x="10" y="3.2" width="3" height="9.3" rx="0.8"/><rect x="15" y="0.5" width="3" height="12" rx="0.8"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M24 4.8a10.2 10.2 0 0 1 14 0"/><path d="M26.6 7.7a6.4 6.4 0 0 1 8.8 0"/></g><circle cx="31" cy="10.6" r="1.5"/><rect x="44.5" y="0.75" width="19" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity="0.4"/><rect x="46.2" y="2.45" width="15.6" height="7.6" rx="1.8"/><rect x="64.6" y="4.2" width="1.3" height="4" rx="0.65" fill-opacity="0.45"/></svg></div>
+                    <picture>
+                      <source type="image/avif" srcset="./src/img/student-timesheets-phone-390.avif 390w, ./src/img/student-timesheets-phone-780.avif 780w" sizes="(min-width: 64rem) 15rem, 1px" />
+                      <img
+                        src="./src/img/student-timesheets-phone-780.webp"
+                        srcset="./src/img/student-timesheets-phone-390.webp 390w, ./src/img/student-timesheets-phone-780.webp 780w"
+                        sizes="(min-width: 64rem) 15rem, 1px"
+                        width="780"
+                        height="1688"
+                        alt="The student timesheets screen on a phone: 300 hours signed off, 20 waiting for sign-off, 75 remaining of 375 hours required."
+                        loading="lazy" decoding="async"
+                      />
+                    </picture>
+                    <span class="device-home" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <article class="step">
+            <span class="step-n" aria-hidden="true">6</span>
+            <h3 class="h3"><span class="sr-only">Step 6: </span>Check quality and report</h3>
+            <p class="prose">
+              Send evaluation forms, audit placement areas and read the results. Reports answer the questions you get
+              asked most, such as who is where each week.
+            </p>
+            <ul class="facts">
+              <li>Reports include allocations by provider, week by week, and capacity utilisation.</li>
+              <li>Preview, export, and pin the reports you use most to your home screen.</li>
+              <li>See response numbers and average scores for every form.</li>
+            </ul>
+          </article>
+          <figure class="shot">
+            <div class="shot-clip">
+              <div class="shot-window">
+                <picture>
+                  <source type="image/avif" srcset="./src/img/reports-800.avif 800w, ./src/img/reports-1280.avif 1280w, ./src/img/reports-1920.avif 1920w" sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw" />
+                  <img
+                    src="./src/img/reports-1280.webp"
+                    srcset="./src/img/reports-800.webp 800w, ./src/img/reports-1280.webp 1280w, ./src/img/reports-1920.webp 1920w"
+                    sizes="(min-width: 64rem) 66vw, (min-width: 40rem) 115vw, 165vw"
+                    width="1920"
+                    height="1390"
+                    alt="An Alloc-8 report, Allocations by Placement Provider: a week-by-week grid showing which students are at one NHS trust from January to March, with an Export button."
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <div class="shot-detail">
+              <picture>
+                <source type="image/avif" srcset="./src/img/evaluation-scores-560.avif 560w, ./src/img/evaluation-scores-1120.avif 1120w" sizes="(min-width: 64rem) 34rem, 1px" />
+                <img
+                  src="./src/img/evaluation-scores-1120.webp"
+                  srcset="./src/img/evaluation-scores-560.webp 560w, ./src/img/evaluation-scores-1120.webp 1120w"
+                  sizes="(min-width: 64rem) 34rem, 1px"
+                  width="1120"
+                  height="386"
+                  alt="Results for a placement evaluation form: 214 responses, 89% completion and average scores for induction, supervision and learning support."
+                  loading="lazy" decoding="async"
+                />
+              </picture>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="people" id="people" aria-labelledby="people-title">
+        <div class="wrap section-head">
+          <h2 class="h2" id="people-title">One system, three ways in</h2>
+          <p class="lead">
+            Placement teams, students and providers each sign in to their own view of the same information.
+          </p>
+        </div>
+
+        <div class="people-view">
+          <div class="people-stage">
+            <div class="people-scene is-active">
+              <div class="people-window">
+                <picture>
+                  <source type="image/avif" srcset="./src/img/dashboard-800.avif 800w, ./src/img/dashboard-1280.avif 1280w, ./src/img/dashboard-1920.avif 1920w, ./src/img/dashboard-2560.avif 2560w" sizes="(min-width: 82rem) 78rem, (min-width: 40rem) 88vw, 150vw" />
+                  <img
+                    src="./src/img/dashboard-1280.webp"
+                    srcset="./src/img/dashboard-800.webp 800w, ./src/img/dashboard-1280.webp 1280w, ./src/img/dashboard-1920.webp 1920w, ./src/img/dashboard-2560.webp 2560w"
+                    sizes="(min-width: 82rem) 78rem, (min-width: 40rem) 88vw, 150vw"
+                    width="2560"
+                    height="1600"
+                    alt="What a placement team sees: the Alloc-8 home screen with students, providers and active groups, upcoming schedules and groups awaiting confirmation."
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+            <div class="people-scene is-phones">
+              <div class="people-phones">
+                <div class="phone">
+                  <div class="device">
+                    <div class="device-body">
+                      <div class="device-screen">
+                        <div class="device-bar" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 66 13" fill="currentColor" focusable="false"><rect x="0" y="8" width="3" height="4.5" rx="0.8"/><rect x="5" y="5.8" width="3" height="6.7" rx="0.8"/><rect x="10" y="3.2" width="3" height="9.3" rx="0.8"/><rect x="15" y="0.5" width="3" height="12" rx="0.8"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M24 4.8a10.2 10.2 0 0 1 14 0"/><path d="M26.6 7.7a6.4 6.4 0 0 1 8.8 0"/></g><circle cx="31" cy="10.6" r="1.5"/><rect x="44.5" y="0.75" width="19" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity="0.4"/><rect x="46.2" y="2.45" width="15.6" height="7.6" rx="1.8"/><rect x="64.6" y="4.2" width="1.3" height="4" rx="0.65" fill-opacity="0.45"/></svg></div>
+                        <picture>
+                          <source type="image/avif" srcset="./src/img/student-home-phone-390.avif 390w, ./src/img/student-home-phone-780.avif 780w" sizes="(min-width: 56rem) 21rem, 34vw" />
+                          <img
+                            src="./src/img/student-home-phone-780.webp"
+                            srcset="./src/img/student-home-phone-390.webp 390w, ./src/img/student-home-phone-780.webp 780w"
+                            sizes="(min-width: 56rem) 21rem, 34vw"
+                            width="780"
+                            height="1688"
+                            alt="The student portal on a phone: an active placement on a cardiology ward with 300 of 375 hours done, and three pending tasks."
+                            loading="lazy" decoding="async"
+                          />
+                        </picture>
+                        <span class="device-home" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="phone">
+                  <div class="device">
+                    <div class="device-body">
+                      <div class="device-screen">
+                        <div class="device-bar" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 66 13" fill="currentColor" focusable="false"><rect x="0" y="8" width="3" height="4.5" rx="0.8"/><rect x="5" y="5.8" width="3" height="6.7" rx="0.8"/><rect x="10" y="3.2" width="3" height="9.3" rx="0.8"/><rect x="15" y="0.5" width="3" height="12" rx="0.8"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M24 4.8a10.2 10.2 0 0 1 14 0"/><path d="M26.6 7.7a6.4 6.4 0 0 1 8.8 0"/></g><circle cx="31" cy="10.6" r="1.5"/><rect x="44.5" y="0.75" width="19" height="11" rx="3.2" fill="none" stroke="currentColor" stroke-opacity="0.4"/><rect x="46.2" y="2.45" width="15.6" height="7.6" rx="1.8"/><rect x="64.6" y="4.2" width="1.3" height="4" rx="0.65" fill-opacity="0.45"/></svg></div>
+                        <picture>
+                          <source type="image/avif" srcset="./src/img/student-timesheets-phone-390.avif 390w, ./src/img/student-timesheets-phone-780.avif 780w" sizes="(min-width: 56rem) 21rem, 34vw" />
+                          <img
+                            src="./src/img/student-timesheets-phone-780.webp"
+                            srcset="./src/img/student-timesheets-phone-390.webp 390w, ./src/img/student-timesheets-phone-780.webp 780w"
+                            sizes="(min-width: 56rem) 21rem, 34vw"
+                            width="780"
+                            height="1688"
+                            alt="A student's timesheets on a phone: 300 hours signed off, 20 waiting for sign-off and 75 still to do."
+                            loading="lazy" decoding="async"
+                          />
+                        </picture>
+                        <span class="device-home" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="people-scene">
+              <div class="people-window">
+                <picture>
+                  <source type="image/avif" srcset="./src/img/provider-portal-800.avif 800w, ./src/img/provider-portal-1280.avif 1280w, ./src/img/provider-portal-1920.avif 1920w, ./src/img/provider-portal-2560.avif 2560w" sizes="(min-width: 82rem) 78rem, (min-width: 40rem) 88vw, 150vw" />
+                  <img
+                    src="./src/img/provider-portal-1280.webp"
+                    srcset="./src/img/provider-portal-800.webp 800w, ./src/img/provider-portal-1280.webp 1280w, ./src/img/provider-portal-1920.webp 1920w, ./src/img/provider-portal-2560.webp 2560w"
+                    sizes="(min-width: 82rem) 78rem, (min-width: 40rem) 88vw, 150vw"
+                    width="2560"
+                    height="1600"
+                    alt="The placement provider portal in Alloc-8: a request from the university for adult nursing spring placements, asking how many students the trust can take in each placement window."
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+          </div>
+
+          <div class="wrap people-cols">
+            <div class="people-col is-active">
+              <h3 class="h3">Placement teams</h3>
+              <p class="prose">The whole year in one place, from the first calendar to the last signed-off hour.</p>
+              <ul class="ticks">
+                <li>A home screen that shows what needs attention</li>
+                <li>Students, providers, programmes and rules together</li>
+                <li>Allocation, messages, timesheets and reports</li>
+              </ul>
+            </div>
+            <div class="people-col">
+              <h3 class="h3">Students</h3>
+              <p class="prose">Everything about a placement on the phone they already carry.</p>
+              <ul class="ticks">
+                <li>Placement details and progress</li>
+                <li>Shifts logged and sent for sign-off</li>
+                <li>Forms, messages and certificates</li>
+              </ul>
+            </div>
+            <div class="people-col">
+              <h3 class="h3">Placement providers</h3>
+              <p class="prose">A simple portal for the people who host your students. Nothing to install.</p>
+              <ul class="ticks">
+                <li>Say how many students they can take, window by window</li>
+                <li>See the students coming to them</li>
+                <li>Messages and timesheets in the same place</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="import" id="import" aria-labelledby="import-title">
+        <div class="import-grid">
+          <div class="import-stage">
+            <div class="import-window">
+              <picture>
+                <source type="image/avif" srcset="./src/img/import-800.avif 800w, ./src/img/import-1280.avif 1280w, ./src/img/import-1920.avif 1920w" sizes="(min-width: 60rem) 55vw, 150vw" />
+                <img
+                  src="./src/img/import-1280.webp"
+                  srcset="./src/img/import-800.webp 800w, ./src/img/import-1280.webp 1280w, ./src/img/import-1920.webp 1920w"
+                  sizes="(min-width: 60rem) 55vw, 150vw"
+                  width="1920"
+                  height="1616"
+                  alt="Matching spreadsheet columns to Alloc-8 fields: Student No, Forename, Surname and five more columns each matched to a field, two marked Please check, with Check again and Approve buttons."
+                  loading="lazy" decoding="async"
+                />
+              </picture>
+            </div>
+          </div>
+          <div class="import-text">
+            <h2 class="h2" id="import-title">Start with the spreadsheets you already have</h2>
+            <p class="prose">
+              Upload the files you keep today. Alloc-8 reads the column headings, suggests where each one goes and
+              asks you to check the ones it isn't sure about.
+            </p>
+            <ul class="ticks">
+              <li>Bring in programmes, providers, staff, students and placements</li>
+              <li>Works with Excel and CSV files</li>
+              <li>Run a check first: it shows the records that would fail, and saves nothing</li>
+              <li>Save the layout once and reuse it for every file like it</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="more-title">
+        <div class="wrap">
+          <h2 class="h2" id="more-title">Also in Alloc-8</h2>
+          <dl class="more-list">
+            <div>
+              <dt>Programmes and levels</dt>
+              <dd>Set the hours and experiences each level needs, from level 4 to level 7.</dd>
+            </div>
+            <div>
+              <dt>Allocation rules</dt>
+              <dd>Set rules for a whole programme or for a single group.</dd>
+            </div>
+            <div>
+              <dt>Map view</dt>
+              <dd>See where students and placements are before you allocate.</dd>
+            </div>
+            <div>
+              <dt>Form builder</dt>
+              <dd>Build your own forms, choose who gets them and read the answers.</dd>
+            </div>
+            <div>
+              <dt>Placement audits</dt>
+              <dd>Start an audit from a template and download it as a PDF.</dd>
+            </div>
+            <div>
+              <dt>Message templates</dt>
+              <dd>Save the messages you send every year and reuse them.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="trust" aria-labelledby="trust-title">
+        <div class="wrap">
+          <h2 class="h2" id="trust-title">Set up for your university</h2>
+          <dl class="trust-list">
+            <div>
+              <dt>Your own site</dt>
+              <dd>Each university gets its own Alloc-8 address, with its own logo and sign-in page.</dd>
+            </div>
+            <div>
+              <dt>Only what you need</dt>
+              <dd>Features are switched on or off for your university, so nobody wades through screens they don't use.</dd>
+            </div>
+            <div>
+              <dt>Accessible</dt>
+              <dd>We build Alloc-8 to the WCAG 2.2 AA standard and keep testing against it.</dd>
+            </div>
+            <div>
+              <dt>A clear history</dt>
+              <dd>Requests, offers and messages keep their history, so you can see what happened and when.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <h2 class="h2" id="faq-title">Questions</h2>
+          <div class="faq-list">
+            <details>
+              <summary>What is Alloc-8?</summary>
+              <div class="answer">
+                <p>
+                  Alloc-8 is placement management software for universities that teach healthcare courses. Placement
+                  teams use it to plan the placement calendar, collect capacity from providers, allocate students,
+                  send messages and track practice hours.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Which courses is it for?</summary>
+              <div class="answer">
+                <p>
+                  Any programme with practice placements, such as nursing, midwifery, paramedic science and allied
+                  health courses. You set up your own subjects, programmes and levels, with the hours and experiences
+                  each one needs.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>How does allocation work?</summary>
+              <div class="answer">
+                <p>
+                  You set rules for the programme and the group, and Alloc-8 scores each student against the providers
+                  they could go to. Every score can be opened to see the rules it met, the travel distance and time,
+                  and the student's DBS and occupational health status. You review the matches, change any by hand,
+                  then run the allocation.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Can we bring in our existing spreadsheets?</summary>
+              <div class="answer">
+                <p>
+                  Yes. You can import programmes, placement providers, staff, students and placements from Excel or
+                  CSV files. Alloc-8 suggests which field each column fills, you correct anything it got wrong, and a
+                  check shows the records that would fail before anything is saved.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>What do placement providers need to do?</summary>
+              <div class="answer">
+                <p>
+                  Providers get their own sign-in. They answer your capacity requests, see the students allocated to
+                  them and exchange messages with you. There is nothing to install.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>How do students record their hours?</summary>
+              <div class="answer">
+                <p>
+                  Students log each shift on their phone or computer and send it to their supervisor to sign off.
+                  They can see their hours signed off, waiting and remaining, and download a statement.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Is Alloc-8 accessible?</summary>
+              <div class="answer">
+                <p>
+                  We build Alloc-8 to the WCAG 2.2 AA standard and keep testing against it. It works on phones,
+                  tablets and desktops, with light and dark themes.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>How do we get started?</summary>
+              <div class="answer">
+                <p>
+                  Book a demo. We'll show you Alloc-8, talk through how you run placements today and agree a plan for
+                  setting up your university's site.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 class="h2" id="contact-title">Book a demo</h2>
+            <p class="lead">Tell us a little about your placements and we'll get back to you to arrange a time.</p>
+            <p class="contact-direct">
+              Prefer email? Write to <a href="mailto:info@cyber-panda.co.uk">info@cyber-panda.co.uk</a>
+            </p>
+          </div>
+
+          <div>
+            <form class="form" id="demo-form" action="/api/join" method="post" novalidate>
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required data-label="your name" aria-describedby="f-name-error" />
+                <p class="field-error" id="f-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Work email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required data-label="your work email" aria-describedby="f-email-error" />
+                <p class="field-error" id="f-email-error" hidden></p>
+              </div>
+              <div class="field field-wide">
+                <label for="f-org">University or organisation</label>
+                <input id="f-org" name="organisation" type="text" autocomplete="organization" required data-label="your university or organisation" aria-describedby="f-org-error" />
+                <p class="field-error" id="f-org-error" hidden></p>
+              </div>
+              <div class="field field-wide">
+                <label for="f-system">What do you use for placements now? <span class="optional">(optional)</span></label>
+                <input id="f-system" name="currentSystem" type="text" />
+              </div>
+              <div class="field field-wide">
+                <label for="f-message">Anything you'd like us to know? <span class="optional">(optional)</span></label>
+                <textarea id="f-message" name="message" rows="4"></textarea>
+              </div>
+              <div class="trap" aria-hidden="true">
+                <label for="f-website">Website</label>
+                <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <p class="form-status field-wide" id="demo-status" role="alert" tabindex="-1" hidden>
+                That didn't send. Check your connection and try again, or email
+                <a href="mailto:info@cyber-panda.co.uk">info@cyber-panda.co.uk</a>.
+              </p>
+              <div class="form-foot field-wide">
+                <button class="btn btn-ink" type="submit">Send demo request</button>
+                <p>We only use these details to reply to you about Alloc-8.</p>
+              </div>
+            </form>
+            <div class="sent" id="demo-sent" tabindex="-1" hidden>
+              <h3 class="h3">Demo request sent</h3>
+              <p class="prose">Thank you. We'll reply to the email address you gave us, usually within two working days.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="Alloc-8 home">
+              <img src="./src/img/brand/alloc8-mark.webp" width="144" height="125" alt="" loading="lazy" />
+              <span>Alloc-8</span>
+            </a>
+            <p>Clinical placement software for UK universities and the providers they work with.</p>
+          </div>
+          <nav class="footer-nav" aria-label="Footer">
+            <ul>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#people">Who it's for</a></li>
+              <li><a href="#import">Your spreadsheets</a></li>
+              <li><a href="#faq">Questions</a></li>
+              <li><a href="#contact">Book a demo</a></li>
+            </ul>
+          </nav>
+          <a class="maker" href="https://cyber-panda.co.uk" target="_blank" rel="noopener">
+            <img src="./src/img/brand/cyber-panda.webp" width="168" height="254" alt="" loading="lazy" />
+            <span>Designed and built by <strong>Cyber Panda Consulting</strong></span>
+          </a>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Alloc-8. All rights reserved.</p>
+          <p><a href="mailto:info@cyber-panda.co.uk">info@cyber-panda.co.uk</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
 </html>

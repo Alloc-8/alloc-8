@@ -1,0 +1,173 @@
+{
+  "screens": [
+    {
+      "name": "dashboard",
+      "file": "dashboard.png",
+      "widths": [
+        800,
+        1280,
+        1920,
+        2560
+      ]
+    },
+    {
+      "name": "calendar",
+      "file": "calendar.png",
+      "widths": [
+        800,
+        1280,
+        1920
+      ]
+    },
+    {
+      "name": "calendar-add-date",
+      "file": "calendar-add-date.png",
+      "widths": [
+        560,
+        1024
+      ]
+    },
+    {
+      "name": "source-placements",
+      "file": "source-placements.png",
+      "widths": [
+        800,
+        1280,
+        1920
+      ],
+      "crop": {
+        "left": 576,
+        "top": 130,
+        "width": 1984,
+        "height": 1150
+      }
+    },
+    {
+      "name": "provider-reply",
+      "file": "provider-portal.png",
+      "widths": [
+        560,
+        1120
+      ],
+      "crop": {
+        "left": 562,
+        "top": 824,
+        "width": 1948,
+        "height": 490
+      }
+    },
+    {
+      "name": "provider-portal",
+      "file": "provider-portal.png",
+      "widths": [
+        800,
+        1280,
+        1920,
+        2560
+      ]
+    },
+    {
+      "name": "allocation",
+      "file": "allocation.png",
+      "widths": [
+        800,
+        1280,
+        1920
+      ]
+    },
+    {
+      "name": "allocation-score",
+      "file": "allocation-score.png",
+      "widths": [
+        560,
+        1020
+      ],
+      "crop": {
+        "left": 50,
+        "top": 62,
+        "width": 1020,
+        "height": 1250
+      }
+    },
+    {
+      "name": "messages",
+      "file": "messages.png",
+      "widths": [
+        800,
+        1280,
+        1920
+      ]
+    },
+    {
+      "name": "messages-delivery",
+      "file": "messages-delivery.png",
+      "widths": [
+        560,
+        1120
+      ],
+      "crop": {
+        "left": 30,
+        "top": 122,
+        "width": 1540,
+        "height": 741
+      }
+    },
+    {
+      "name": "timesheets",
+      "file": "timesheets.png",
+      "widths": [
+        800,
+        1280,
+        1920
+      ]
+    },
+    {
+      "name": "student-timesheets-phone",
+      "file": "student-timesheets-phone.png",
+      "widths": [
+        390,
+        780
+      ]
+    },
+    {
+      "name": "student-home-phone",
+      "file": "student-home-phone.png",
+      "widths": [
+        390,
+        780
+      ]
+    },
+    {
+      "name": "reports",
+      "file": "reports.png",
+      "widths": [
+        800,
+        1280,
+        1920
+      ]
+    },
+    {
+      "name": "evaluation-scores",
+      "file": "evaluation-scores.png",
+      "widths": [
+        560,
+        1120
+      ]
+    },
+    {
+      "name": "import",
+      "file": "import-mapping.png",
+      "widths": [
+        800,
+        1280,
+        1920
+      ],
+      "crop": {
+        "left": 576,
+        "top": 130,
+        "width": 1984,
+        "height": 1670
+      }
+    }
+  ]
+}
